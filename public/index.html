@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Alerte Salaire</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #messages div { margin: 5px 0; padding: 8px; background: #eee; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Alerte Salaire (Salaire > 4000 DT)</h2>
+  <div id="messages"></div>
+  <button id="clear">Effacer</button>
+</body>
+<script>
+    const socket = io('http://localhost:3000')
+    let alertCount = 0
+    
+    socket.on('salaryAlert',(employee)=>{
+        alertCount++
+        const div=document.getElementById('messages')
+        const msg =document.createElement('div')
+        msg.innerText=`${employee.fullName} : Salaire ${employee.salary.toFixed(2)} DT (Rang ${employee.rank})`
+        div.appendChild(msg);
+        alert(alertCount + " employee(s) have a salary that exceed 4000dt")
+    })
+    
+    document.getElementById('clear').addEventListener('click',()=>{
+        document.getElementById('messages').innerHTML = ''
+        alertCount = 0
+    })
+</script>
+</html>
